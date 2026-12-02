@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Motion · HIG-DS v4</title><link rel="stylesheet" href="../dist/hig-ds.css"><style>body{margin:0;background:var(--bg-secondary)}</style></head><body><div class="hig" style="position:fixed;right:12px;top:12px;z-index:99;display:flex;gap:6px">
+<button class="hig-btn hig-btn--sm hig-btn--glass" data-t="light">Hell</button><button class="hig-btn hig-btn--sm hig-btn--glass" data-t="dark">Dunkel</button>
+<button class="hig-btn hig-btn--sm hig-btn--glass" data-t="light-ic">Hell IC</button><button class="hig-btn hig-btn--sm hig-btn--glass" data-t="dark-ic">Dunkel IC</button></div>
+<script>document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>document.documentElement.dataset.theme=b.dataset.t);</script>
+
+<div class="hig" style="padding:20px;display:flex;gap:16px;flex-wrap:wrap;background:var(--bg-grouped-primary)" id="mo">
+</div>
+<script>
+
+(function(){
+  var root=document.getElementById('mo');
+  var P=[['smooth',0.5,0,'Standard für Übergänge'],['snappy',0.5,0.15,'Rückmeldung auf Antippen'],['bouncy',0.5,0.3,'Verspielte Momente, sparsam']];
+  function x(t,d,b){var k=Math.pow(2*Math.PI/d,2),c=(1-b)*4*Math.PI/d,w=Math.sqrt(k),z=c/(2*w);
+    if(Math.abs(z-1)<1e-9)return 1-(1+w*t)*Math.exp(-w*t);var wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t));}
+  var cs=getComputedStyle(document.documentElement);
+  P.forEach(function(p){
+    var dur=parseFloat(cs.getPropertyValue('--duration-'+p[0]))/1000||0.75;
+    var pts=[];for(var j=0;j<=80;j++){var t=dur*j/80;pts.push((10+j*2.6).toFixed(1)+','+(110-x(t,p[1],p[2])*80).toFixed(1));}
+    var c=document.createElement('section');c.className='hig-card';c.style.cssText='width:236px;padding:16px;display:flex;flex-direction:column;gap:10px';
+    c.innerHTML='<div class="headline">'+p[0]+'</div><div class="footnote hig-secondary">Nachschwingen '+p[2]+' · '+p[3]+'</div>'+
+      '<svg viewBox="0 0 230 130" width="204" height="115" aria-hidden="true"><path d="M10 30H218M10 110H218" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="3 4"/>'+
+      '<polyline fill="none" stroke="var(--accent-blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/></svg>'+
+      '<div style="height:44px;border-radius:22px;background:var(--fill-tertiary);position:relative"><span class="dot" style="position:absolute;left:4px;top:4px;width:36px;height:36px;border-radius:50%;background:var(--accent-blue-fill-aa)"></span></div>'+
+      '<button class="hig-btn hig-btn--md hig-btn--gray">Abspielen</button>'+
+      '<code class="caption-1 hig-secondary">var(--easing-'+p[0]+') · var(--duration-'+p[0]+')</code>';
+    root.appendChild(c);
+    var dot=c.querySelector('.dot'),on=false;
+    c.querySelector('button').addEventListener('click',function(){on=!on;dot.style.transition='transform var(--duration-'+p[0]+') var(--easing-'+p[0]+')';dot.style.transform=on?'translateX(160px)':'none';});
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Materials · HIG-DS v4</title><link rel="stylesheet" href="../dist/hig-ds.css"><style>body{margin:0;background:var(--bg-secondary)}</style></head><body><div class="hig" style="position:fixed;right:12px;top:12px;z-index:99;display:flex;gap:6px">
+<button class="hig-btn hig-btn--sm hig-btn--glass" data-t="light">Hell</button><button class="hig-btn hig-btn--sm hig-btn--glass" data-t="dark">Dunkel</button>
+<button class="hig-btn hig-btn--sm hig-btn--glass" data-t="light-ic">Hell IC</button><button class="hig-btn hig-btn--sm hig-btn--glass" data-t="dark-ic">Dunkel IC</button></div>
+<script>document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>document.documentElement.dataset.theme=b.dataset.t);</script>
+
+<div class="hig" style="padding:20px;display:flex;flex-direction:column;gap:14px;background:var(--bg-primary)">
+  <div style="position:relative;height:430px;border-radius:26px;overflow:hidden">
+    <div style="position:absolute;inset:0;display:flex"><div style="flex:1;background:var(--black)"></div><div style="flex:1;background:var(--gray)"></div><div style="flex:1;background:var(--gray-3)"></div><div style="flex:1;background:var(--white)"></div><div style="flex:1;background:var(--accent-orange)"></div><div style="flex:1;background:var(--accent-teal)"></div></div>
+    <div class="hig-glass" style="position:absolute;left:28px;right:28px;top:28px;height:150px;border-radius:34px;padding:18px 22px">
+      <div class="headline">Glasfläche (Bedienebene)</div>
+      <div class="subheadline" style="margin-top:4px"><code>glass-fill</code> · <code>glass-blur-panel</code> · <code>shadow-glass</code></div>
+    </div>
+    <div style="position:absolute;left:28px;right:28px;top:210px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <span class="hig-glass-control" style="height:48px;padding:0 20px;display:inline-flex;align-items:center;font:600 17px/22px var(--font-sans)">Aktiv</span>
+      <span class="hig-glass-tinted" style="height:48px;padding:0 20px;display:inline-flex;align-items:center;font:600 17px/22px var(--font-sans)">Getönt</span>
+      <button class="hig-iconbtn" aria-label="Schließen"><i class="hig-i hig-i--xmark " aria-hidden="true"></i></button>
+      <span class="hig-btngroup"><button class="hig-iconbtn" aria-label="Teilen"><i class="hig-i hig-i--share " aria-hidden="true"></i></button><button class="hig-iconbtn" aria-label="Favorit"><i class="hig-i hig-i--heart " aria-hidden="true"></i></button><button class="hig-iconbtn" aria-label="Mehr"><i class="hig-i hig-i--ellipsis " aria-hidden="true"></i></button></span>
+    </div>
+    <div class="hig-glass" style="position:absolute;left:28px;right:28px;bottom:28px;height:100px;border-radius:34px;padding:16px 22px;display:flex;gap:20px;align-items:center">
+      <span class="hig-glass-idle" style="height:44px;padding:0 18px;display:inline-flex;align-items:center;font:600 17px/22px var(--font-sans);flex:none">Ruhend</span>
+      <div class="subheadline" style="flex:1">Ruhende Steuerelemente nur in Leisten. Text auf Glas nur <code>label-primary</code>/<code>label-secondary</code>; bei „Transparenz reduzieren“ deckend.</div>
+    </div>
+  </div>
+  <p class="footnote hig-secondary">Kit-Werte: Frost 16/6 → gemessene Unschärfe 7 px/3 px; Deckkraft hell 0,73 (Fläche) / 0,55 (Steuerelement); dunkel 0,97 / 0,18. Quelle: manifests/v4/glass_kit.json, glas_messung.json.</p>
+</div>
+</body></html>

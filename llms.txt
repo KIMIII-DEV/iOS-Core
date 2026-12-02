@@ -1,0 +1,35 @@
+# HIG-DS v4 (iOS Core)
+
+> Persönliches Design System nach Apples Human Interface Guidelines (iOS/iPadOS 27, macOS 27): Tokens, Liquid-Glass-Rezept, Federkurven, Komponentenbibliothek `hig-*`, Muster-Bildschirme und Vorlagen für Folien, Dokumente, Flipcharts, Kleidung, Produkte und Sprache. Deutsch.
+
+Zuerst KURZREFERENZ.md lesen; Werte nur über die Tokens aus dist/tokens.css verwenden.
+
+## Kern
+
+- [KURZREFERENZ.md](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/KURZREFERENZ.md): Bauanleitung mit allen Kernwerten, Regeln, Fehlerliste, Prüfliste
+- [DESIGN.md](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/DESIGN.md): Tokens (YAML) und Do/Don't
+- [VOICE.md](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/VOICE.md): Stimme und Ton
+
+## Code
+
+- [dist/hig-ds.css](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/dist/hig-ds.css): Tokens + Bibliothek + Schrift Inter in einer Datei
+- [dist/tokens.json](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/dist/tokens.json): alle Tokens (4 Themen: light, dark, light-ic, dark-ic)
+- [dist/bundle.css](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/dist/bundle.css): Klassen `hig-*` und Glyphen `hig-i--*`
+
+## Beispiele
+
+- [examples/Materials.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/Materials.html): Liquid Glass aus dem iOS-Kit: Fläche, Steuerelement aktiv/ruhend, getönt – über wechselndem Inhalt
+- [examples/Motion.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/Motion.html): Federkurven smooth · snappy · bouncy als CSS linear() – antippen zum Abspielen
+- [examples/ScreenSettings.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/ScreenSettings.html): iPhone · Einstellungen: großer Titel, Suchfeld, gruppierte Listen, schwebende Tab-Leiste
+- [examples/ScreenDetail.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/ScreenDetail.html): iPhone · Detail: Glas-Tasten oben, Inhalt mit Kapiteln, Haupttaste unten
+- [examples/ScreenTabBarApp.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/ScreenTabBarApp.html): iPhone · Startseite mit Tab-Leiste: Untertitel, Weiterlernen-Karte, Raster aus Lernfeld-Karten
+- [examples/ScreenSheet.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/ScreenSheet.html): iPhone · Sheet mittlere Höhe: Griff, Schließen/Sichern als Glas-Tasten, Segmentsteuerung
+- [examples/ScreenIPadSplit.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/ScreenIPadSplit.html): iPad · schwebende Glas-Seitenleiste mit Inhalt im Raster (Maßstab 62 %)
+- [examples/ScreenMacWindow.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/ScreenMacWindow.html): Mac · Fenster mit schwebender Glas-Seitenleiste, Werkzeugleiste und Tabelle (13-pt-System)
+- [examples/ScreenWebsite.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/ScreenWebsite.html): Website · Lernplattform: Glas-Navigation als Kapsel, große Schlagzeile, Kacheln (Breite 1100)
+- [examples/MediaSlides.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/MediaSlides.html): Folien 1920×1080: Titel, Kapitel, Inhalt mit Tabelle, Kennzahl – Textstile slide-*
+- [examples/MediaDocument.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/MediaDocument.html): Dokument A4: Titelseite und Inhaltsseite – Textstile doc-*, Druck immer hell
+- [examples/MediaFlipchart.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/MediaFlipchart.html): Flipchart 68×99 cm: Zonen, Schrifthöhen, vier Stiftfarben aus den Akzent-Tokens
+- [examples/MediaApparel.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/MediaApparel.html): Kleidung: eine Druckfarbe, kleine Wortmarke, ruhige Textilfarben – keine Apple-Marken
+- [examples/MediaProduct.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/MediaProduct.html): Produkte und Druck: Verpackung, Aufkleber, Namensschild – flache Flächen, Radien aus dem System
+- [examples/MediaVoice.html](https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/examples/MediaVoice.html): Sprache und Stimme: klare Verben, du-Form, ehrliche Fehlertexte; gesprochen und von rechts nach links
