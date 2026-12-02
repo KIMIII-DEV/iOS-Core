@@ -5,7 +5,7 @@ Persönliches Design System nach Apples Human Interface Guidelines und den Apple
 ## Schnellstart
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/dist/hig-ds.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4/dist/hig-ds.css">
 <body class="hig">
   <button class="hig-btn hig-btn--prominent">Sichern</button>
 </body>
@@ -27,7 +27,7 @@ Thema: `<html data-theme="light|dark|light-ic|dark-ic">` (automatisches Umschalt
 ## In anderen Chats verwenden
 
 1. Das Design-System-Artefakt „iOS Core“ anhängen **oder** `KURZREFERENZ.md` in den Chat kopieren.
-2. Den Satz ergänzen: „Baue ausschließlich mit `https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.0.0/dist/hig-ds.css` (Klassen `hig-*`, Tokens `var(--…)`) und halte die Prüfliste ein.“
+2. Den Satz ergänzen: „Baue ausschließlich mit `https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4/dist/hig-ds.css` (Klassen `hig-*`, Tokens `var(--…)`) und halte die Prüfliste ein.“
 
 ## Rechtliches
 
