@@ -116,6 +116,16 @@ Gemessen am Kit-Export: Fläche hell Deckkraft 0.73 (Füllwert 246), dunkel 0.97
 
 `outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset);` – in `hig-*` bereits gesetzt (`:focus-visible`).
 
+## Detailfragen (aus dem Blindtest)
+
+- **Einstellungen erreichen:** runde Glas-Taste oben rechts (`hig-iconbtn` mit `hig-i--gear`), nicht als Text-Link.
+- **Statusleiste in Entwürfen:** `hig-statusbar` mit Uhrzeit 9:41 und den Glyphen `signal`, `wifi`, `battery` (Annahme `A-v4-layout-4`).
+- **Karten:** Titel `.headline` oder `.title-3-emphasized`, Metazeile `.footnote` + `hig-secondary`, Fortschritt `hig-progress` (Breite als Inline-Prozent, z. B. `style="width:67%"` – Wert, kein Token).
+- **Zeile mit Fortschritt:** `hig-row__main` › `hig-row__title` + `hig-row__meter` (enthält `hig-progress` und den Prozentwert in `.footnote`).
+- **Tab-Leiste ohne Such-Taste:** die Glas-Kapsel steht mittig (automatisch); mit Such-Rolle links Kapsel, rechts runde Taste.
+- **Um das Gerät:** Fläche `bg-secondary`; das Gerät selbst `hig-device` (Ecke 44, kein erfundener Rahmen).
+- **Klassen `hd-`/`hk-`** (v3) zeigen den Kit-Stand als Referenz (z. B. `hd-btn--prominent` in Kit-Blau, mit weißem Text unter AA); für eigene Arbeit immer `hig-*`.
+
 ## Was gilt wo (Plattform und Medium)
 
 | Medium | Grundlage | Schrift | Glas | Thema | Vorlage |
@@ -191,7 +201,7 @@ Apples Schriften (SF Pro, SF Compact, SF Mono, New York, SF Arabic, Hebrew, Arme
 | `hig-appear`, `hig-pop` | Erscheinen mit Feder | smooth / bouncy |
 | `hig-i hig-i--<name>` (+ `--sm/--lg`) | Linien-Glyphen (Maske, Farbe = Textfarbe) | 22 px |
 
-Glyphen (44): `chevron-right`, `chevron-left`, `chevron-down`, `chevron-updown`, `plus`, `minus`, `xmark`, `check`, `search`, `share`, `info`, `ellipsis`, `house`, `book`, `cap`, `play`, `person`, `bell`, `sliders`, `calendar`, `clock`, `star`, `heart`, `trash`, `compose`, `mic`, `photo`, `lock`, `sidebar`, `arrow-up-right`, `globe`, `chart`, `grid`, `folder`, `doc`, `wifi`, `signal`, `battery`, `bubble`, `bolt`, `tshirt`, `shippingbox`, `speaker`, `pencil-tip` – Definition in `components/bundle.css` (Abschnitt „Icons“).
+Glyphen (45): `chevron-right`, `chevron-left`, `chevron-down`, `chevron-updown`, `plus`, `minus`, `xmark`, `check`, `search`, `share`, `info`, `ellipsis`, `house`, `book`, `cap`, `play`, `person`, `bell`, `sliders`, `calendar`, `clock`, `star`, `heart`, `trash`, `compose`, `mic`, `photo`, `lock`, `sidebar`, `arrow-up-right`, `globe`, `chart`, `grid`, `folder`, `doc`, `wifi`, `signal`, `battery`, `bubble`, `bolt`, `tshirt`, `shippingbox`, `speaker`, `gear`, `pencil-tip` – Definition in `components/bundle.css` (Abschnitt „Icons“).
 
 ## Einbinden
 
