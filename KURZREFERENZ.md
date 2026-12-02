@@ -1,10 +1,10 @@
 # HIG-DS v4 · Kurzreferenz
 
-Zum Einfügen in andere Chats und Werkzeuge. Vollständiges System: Design-System-Artefakt „iOS Core“ (claude.ai) und dieses Repository. CSS: `https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4/dist/hig-ds.css`.
+Zum Einfügen in andere Chats und Werkzeuge. Vollständiges System: Design-System-Artefakt „iOS Core“ (claude.ai) und dieses Repository. CSS: `https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@main/dist/hig-ds.css`.
 
 ## In 60 Sekunden
 
-1. **Einbinden:** `tokens.css` und `components/bundle.css` (dieses System) – oder aus GitHub: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4/dist/hig-ds.css">` (Tokens, Bibliothek und Schrift Inter in einer Datei).
+1. **Einbinden:** `tokens.css` und `components/bundle.css` (dieses System) – oder aus GitHub: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@main/dist/hig-ds.css">` (Tokens, Bibliothek und Schrift Inter in einer Datei).
 2. **Thema setzen:** `<html data-theme="light|dark|light-ic|dark-ic">` – automatisch per Skript unter „Einbinden“.
 3. **Bauen aus `hig-*`-Klassen** (Katalog unten) und den Textstil-Klassen (`.body`, `.headline`, `.large-title` …). Werte nur über `var(--token)`, nie freie Hex-Werte oder Pixel.
 4. **Vorlage wählen:** Muster-Bildschirme `ScreenSettings`, `ScreenDetail`, `ScreenTabBarApp`, `ScreenSheet`, `ScreenIPadSplit`, `ScreenMacWindow`, `ScreenWebsite`; Medien `MediaSlides`, `MediaDocument`, `MediaFlipchart`, `MediaApparel`, `MediaProduct`, `MediaVoice`.
@@ -196,7 +196,7 @@ Glyphen (44): `chevron-right`, `chevron-left`, `chevron-down`, `chevron-updown`,
 ## Einbinden
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4/dist/hig-ds.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@main/dist/hig-ds.css">
 <script>
   const dk = matchMedia('(prefers-color-scheme: dark)'), ic = matchMedia('(prefers-contrast: more)');
   const set = () => document.documentElement.dataset.theme = (dk.matches ? 'dark' : 'light') + (ic.matches ? '-ic' : '');
