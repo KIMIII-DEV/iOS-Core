@@ -1,17 +1,19 @@
-# iOS Core · HIG-DS v4
+# iOS Core · HIG-DS v4.1
 
 Persönliches Design System nach Apples Human Interface Guidelines und den Apple Design Resources (iOS/iPadOS 27, macOS 27) – zum Einbinden in Websites, Lernplattformen, Prototypen und zum Übertragen auf Folien, Dokumente, Flipcharts, Kleidung und Produkte.
 
 ## Schnellstart
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@main/dist/hig-ds.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.1.0/dist/hig-ds.css">
 <body class="hig">
   <button class="hig-btn hig-btn--prominent">Sichern</button>
 </body>
 ```
 
-Thema: `<html data-theme="light|dark|light-ic|dark-ic">` (automatisches Umschalten: Skript in KURZREFERENZ.md, Abschnitt „Einbinden“).
+Thema: ohne Angabe folgt die Seite dem Gerät (hell/dunkel, erhöhter Kontrast). Fest wählen: `<html data-theme="light|dark|light-ic|dark-ic">`.
+
+Version: Immer eine feste Version einbinden (`@v4.1.0`), nicht `@main` – sonst ändert jeder Push sofort alle Seiten. Änderungen: `CHANGELOG.md`.
 
 ## Inhalt
 
@@ -27,7 +29,7 @@ Thema: `<html data-theme="light|dark|light-ic|dark-ic">` (automatisches Umschalt
 ## In anderen Chats verwenden
 
 1. Das Design-System-Artefakt „iOS Core“ anhängen **oder** `KURZREFERENZ.md` in den Chat kopieren.
-2. Den Satz ergänzen: „Baue ausschließlich mit `https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@main/dist/hig-ds.css` (Klassen `hig-*`, Tokens `var(--…)`) und halte die Prüfliste ein.“
+2. Den Satz ergänzen: „Baue ausschließlich mit `https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.1.0/dist/hig-ds.css` (Klassen `hig-*`, Tokens `var(--…)`) und halte die Prüfliste ein.“
 
 ## Rechtliches
 
