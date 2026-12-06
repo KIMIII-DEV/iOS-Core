@@ -13,15 +13,16 @@ color:
     bg-grouped-secondary: "#ffffff"
     label-primary: "#000000"
     text-secondary-aa: "#6e6e72"
-    text-secondary-on-gray-aa: "#67676b"
+    text-secondary-on-gray-aa: "#646468"
     separator-non-opaque: "#0000001f"
     fill-tertiary: "#7676801f"
     accent-blue: "#0088ff"
     accent-blue-text-aa: "#0176df"
-    accent-blue-text-on-gray-aa: "#0168c4"
+    accent-blue-text-on-gray-aa: "#0164bc"
     accent-blue-fill-aa: "#0176df"
     accent-green: "#34c759"
     accent-red-text-aa: "#e91628"
+    accent-red-text-on-gray-aa: "#c61322"
     glass-fill: "#f6f6f6ba"
     glass-fill-control: "#f0f0f08d"
     tab-selection: "#ededed"
@@ -38,10 +39,11 @@ color:
     fill-tertiary: "#7676803d"
     accent-blue: "#0091ff"
     accent-blue-text-aa: "#0091ff"
-    accent-blue-text-on-gray-aa: "#1a9cff"
+    accent-blue-text-on-gray-aa: "#27a2ff"
     accent-blue-fill-aa: "#0778d3"
     accent-green: "#30d158"
     accent-red-text-aa: "#ff4245"
+    accent-red-text-on-gray-aa: "#ff6b6d"
     glass-fill: "#1a1a1af6"
     glass-fill-control: "#9090902e"
     tab-selection: "#121212"
@@ -53,7 +55,7 @@ type:
   files: [dist/fonts/InterVariable.woff2, dist/fonts/InterVariable-Italic.woff2]   # Inter, SIL OFL 1.1
   scale:
     body: {size: 17, line: 22, weight: 400, tracking: "-0.43px"}
-    large-title: {size: 34, line: 41, weight: 400, tracking: "0.4px"}
+    large-title: {size: 34, line: 41, weight: 400, tracking: "0.4px"}   # Navigationstitel hig-largetitle nutzt large-title-emphasized (700) wie das Kit
     title-1: {size: 28, line: 34, weight: 400, tracking: "0.38px"}
     title-2: {size: 22, line: 28, weight: 400, tracking: "-0.26px"}
     title-3: {size: 20, line: 25, weight: 400, tracking: "-0.45px"}
@@ -67,7 +69,8 @@ space:
   base: 4          # Raster 4/8; iPhone-Seitenrand 16
 radius:
   control: 999     # Kapsel: Tasten, Suchfelder, Segmente, Tab-Leiste
-  group: 26        # gruppierte Listen, Karten
+  group: 26        # var(--radius-group): gruppierte Listen, Karten
+  mac-window: 16   # var(--radius-mac-window), Kit macOS 27
   sheet-top: 38
   sheet-bottom: 58
   icon-tile: 7     # Symbolfeld 30 × 30
@@ -93,8 +96,8 @@ iOS-Skala oben (px = pt), betonte Varianten `…-emphasized`, Mac-Skala `mac-…
 
 - Inhalt deckend, Bedienelemente als Liquid Glass darüber (Tab-Leiste, Werkzeugleiste, Sheet, runde Tasten).
 - Eine Akzentfarbe (Blau) für Antippbares; Rot nur für Löschen/Fehler; Grün für „an“.
-- Text mit `*-aa`-Tokens, auf Grau und Glas mit `*-on-gray-aa`.
-- Tasten, Suchfelder, Segmente und Tab-Leiste als Kapsel; Gruppen und Karten mit Radius 26.
+- Text mit `*-aa`-Tokens, auf Grau, Glas und Steuerelement-Füllungen mit `*-on-gray-aa` (Löschen dort: `accent-red-text-on-gray-aa`).
+- Tasten, Suchfelder, Segmente und Tab-Leiste als Kapsel; Gruppen und Karten mit `var(--radius-group)` (26).
 - Trefferflächen mindestens 44 × 44.
 - Abstände im 4/8-Raster; iPhone-Rand 16.
 - Bewegung mit `easing-smooth`/`easing-snappy` und passender Dauer; bei reduzierter Bewegung überblenden.

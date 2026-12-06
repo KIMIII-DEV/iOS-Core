@@ -1,11 +1,11 @@
-# HIG-DS v4 · Kurzreferenz
+# HIG-DS v4.1 · Kurzreferenz
 
-Zum Einfügen in andere Chats und Werkzeuge. Vollständiges System: Design-System-Artefakt „iOS Core“ (claude.ai) und dieses Repository. CSS: `https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@main/dist/hig-ds.css`.
+Zum Einfügen in andere Chats und Werkzeuge. Vollständiges System: Design-System-Artefakt „iOS Core“ (claude.ai) und dieses Repository. CSS: `https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.1.0/dist/hig-ds.css`.
 
 ## In 60 Sekunden
 
-1. **Einbinden:** `tokens.css` und `components/bundle.css` (dieses System) – oder aus GitHub: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@main/dist/hig-ds.css">` (Tokens, Bibliothek und Schrift Inter in einer Datei).
-2. **Thema setzen:** `<html data-theme="light|dark|light-ic|dark-ic">` – automatisch per Skript unter „Einbinden“.
+1. **Einbinden:** `tokens.css` und `components/bundle.css` (dieses System) – oder aus GitHub: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.1.0/dist/hig-ds.css">` (Tokens, Bibliothek und Schrift Inter in einer Datei).
+2. **Thema setzen:** ohne `data-theme` folgt die Seite dem Gerät (hell/dunkel, erhöhter Kontrast – seit v4.1 ohne Skript). Fest wählen: `<html data-theme="light|dark|light-ic|dark-ic">`.
 3. **Bauen aus `hig-*`-Klassen** (Katalog unten) und den Textstil-Klassen (`.body`, `.headline`, `.large-title` …). Werte nur über `var(--token)`, nie freie Hex-Werte oder Pixel.
 4. **Vorlage wählen:** Muster-Bildschirme `ScreenSettings`, `ScreenDetail`, `ScreenTabBarApp`, `ScreenSheet`, `ScreenIPadSplit`, `ScreenMacWindow`, `ScreenWebsite`; Medien `MediaSlides`, `MediaDocument`, `MediaFlipchart`, `MediaApparel`, `MediaProduct`, `MediaVoice`.
 5. **Vor Abgabe** die Prüfliste abhaken.
@@ -15,7 +15,7 @@ Zum Einfügen in andere Chats und Werkzeuge. Vollständiges System: Design-Syste
 1. **Zwei Ebenen.** Inhalt liegt deckend unten (Weiß/Schwarz, gruppierte Flächen); Bedienelemente schweben als Liquid Glass darüber (Tab-Leiste, Werkzeugleiste, Sheet, runde Tasten). Kein Glas im Inhalt, kein Glas auf Glas. · 07-materialien, Komponente Materials
 2. **Systemschrift.** Auf Apple-Geräten zeichnet das System (SF Pro); überall sonst **Inter** (liegt bei, Lizenz OFL). Größen, Zeilenhöhen und Laufweiten exakt nach der Skala unten; Satzschreibung, keine Versalien-Überschriften. · 05-typografie, `schrift.json`
 3. **Eine Akzentfarbe.** Blau für alles Antippbare; Rot nur für Löschen/Fehler, Grün für „an“. Flächen neutral. Für Text immer die AA-Tokens. · 04-farbe
-4. **Kapseln und große Radien.** Tasten, Suchfelder, Segmente, Tab-Leiste: Kapsel. Gruppen und Karten: Radius 26. Sheets: 38/58. · `kit_masse.json`
+4. **Kapseln und große Radien.** Tasten, Suchfelder, Segmente, Tab-Leiste: Kapsel. Gruppen und Karten: `var(--radius-group)` (26). Sheets: 38/58. · `kit_masse.json`
 5. **44 pt Trefferfläche.** Alles Antippbare ist mindestens 44 × 44 pt groß. · 03-barrierefreiheit
 6. **Ruhiger Rand.** iPhone-Seitenrand 16 pt, Abstände im 4/8-Raster, viel Weißraum, linksbündig. · 06-layout
 7. **Navigation nach Plattform.** iPhone: Tab-Leiste unten (3–5 Tabs) + Werkzeugleiste oben mit großem Titel. iPad/Mac/Web groß: Seitenleiste. Kein Hamburger-Menü. · Komponenten TabBars, Sidebars
@@ -38,15 +38,16 @@ Zum Einfügen in andere Chats und Werkzeuge. Vollständiges System: Design-Syste
 | `label-primary` | Text | `#000000` | `#ffffff` |
 | `label-secondary` | Apple-Wert sekundär (Referenz) | `#3c3c4399` | `#ebebf5b2` |
 | `text-secondary-aa` | sekundärer Text auf Weiß (AA) | `#6e6e72` | `#ebebf5b2` |
-| `text-secondary-on-gray-aa` | sekundärer Text auf Grau/Glas (AA) | `#67676b` | `#ebebf5b2` |
+| `text-secondary-on-gray-aa` | sekundärer Text auf Grau/Glas/Füllung (AA) | `#646468` | `#ebebf5b2` |
 | `separator-non-opaque` | Haarlinie | `#0000001f` | `#ffffff2b` |
 | `fill-tertiary` | Feld-/Tastenfläche | `#7676801f` | `#7676803d` |
 | `accent-blue` | Akzent (Apple-Wert) | `#0088ff` | `#0091ff` |
 | `accent-blue-text-aa` | Link/Akzenttext auf Weiß | `#0176df` | `#0091ff` |
-| `accent-blue-text-on-gray-aa` | Link/Akzenttext auf Grau/Glas | `#0168c4` | `#1a9cff` |
+| `accent-blue-text-on-gray-aa` | Link/Akzenttext auf Grau/Glas/Füllung | `#0164bc` | `#27a2ff` |
 | `accent-blue-fill-aa` | gefüllte Taste mit weißem Text | `#0176df` | `#0778d3` |
 | `accent-green` | Schalter an | `#34c759` | `#30d158` |
 | `accent-red-text-aa` | Löschen/Fehlertext | `#e91628` | `#ff4245` |
+| `accent-red-text-on-gray-aa` | Löschen/Fehlertext auf Grau/Füllung (z. B. `hig-btn--destructive`) | `#c61322` | `#ff6b6d` |
 | `glass-fill` | Glas: Fläche | `#f6f6f6ba` | `#1a1a1af6` |
 | `glass-fill-control` | Glas: Steuerelement | `#f0f0f08d` | `#9090902e` |
 | `tab-selection` | Auswahlkapsel Tab | `#ededed` | `#121212` |
@@ -60,6 +61,7 @@ Alle Farben mit IC-Varianten und Belegen: 19-tokens. Regel: Apple-Werte sind Ref
 |---|---|---|---|
 | `.body` | 17px/22px | 400 | -0.43px |
 | `.large-title` | 34px/41px | 400 | 0.4px |
+| `.large-title-emphasized` (= `hig-largetitle`, Navigationstitel wie im Kit) | 34px/41px | 700 | 0.4px |
 | `.title-1` | 28px/34px | 400 | 0.38px |
 | `.title-2` | 22px/28px | 400 | -0.26px |
 | `.title-3` | 20px/25px | 400 | -0.45px |
@@ -118,7 +120,7 @@ Gemessen am Kit-Export: Fläche hell Deckkraft 0.73 (Füllwert 246), dunkel 0.97
 
 ## Detailfragen (aus dem Blindtest)
 
-- **Einstellungen erreichen:** runde Glas-Taste oben rechts (`hig-iconbtn` mit `hig-i--gear`), nicht als Text-Link.
+- **Einstellungen erreichen:** iPhone/iPad: runde Glas-Taste oben rechts (`hig-iconbtn` mit `hig-i--gear`), nicht als Text-Link. Mac: im App-Menü „Einstellungen …“ (⌘,); zusätzlich darf ein Menüleistenextra oben rechts sie öffnen (Menü; Bedienfeld nur bei komplexer Funktion) – nie im Dock.
 - **Statusleiste in Entwürfen:** `hig-statusbar` mit Uhrzeit 9:41 und den Glyphen `signal`, `wifi`, `battery` (Annahme `A-v4-layout-4`).
 - **Karten:** Titel `.headline` oder `.title-3-emphasized`, Metazeile `.footnote` + `hig-secondary`, Fortschritt `hig-progress` (Breite als Inline-Prozent, z. B. `style="width:67%"` – Wert, kein Token).
 - **Zeile mit Fortschritt:** `hig-row__main` › `hig-row__title` + `hig-row__meter` (enthält `hig-progress` und den Prozentwert in `.footnote`).
@@ -132,7 +134,7 @@ Gemessen am Kit-Export: Fläche hell Deckkraft 0.73 (Füllwert 246), dunkel 0.97
 |---|---|---|---|---|---|
 | iPhone-App | iOS-Skala, Rand 16 | System, sonst Inter | Leisten, Sheets, runde Tasten | alle vier | ScreenSettings, ScreenDetail, ScreenTabBarApp, ScreenSheet |
 | iPad | iOS-Skala, Seitenleiste | System, sonst Inter | Seitenleiste, Leisten | alle vier | ScreenIPadSplit |
-| Mac | macOS-Skala (13 pt) | System, sonst Inter | Seitenleiste, Werkzeugleiste | alle vier | ScreenMacWindow |
+| Mac | macOS-Skala (13 pt); Fenster Radius 16, Seitenleiste 240, Leiste 52 (Kit macOS 27) | System, sonst Inter | Seitenleiste, Werkzeugleiste | alle vier | ScreenMacWindow |
 | Website / Web-App | iOS-Skala + `hig-display`/`hig-lead` | `--font-sans` (Inter als Webfont) | nur Navigation und schwebende Elemente | hell/dunkel nach System, IC per Skript | ScreenWebsite |
 | PDF / Dokument | `doc-*`, A4 | Inter eingebettet | nein (flach) | immer hell | MediaDocument |
 | Präsentation | `slide-*`, 1920 × 1080 | Inter installieren | nein (flach) | hell, Kapitel dunkel | MediaSlides |
@@ -206,7 +208,7 @@ Glyphen (45): `chevron-right`, `chevron-left`, `chevron-down`, `chevron-updown`,
 ## Einbinden
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@main/dist/hig-ds.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KIMIII-DEV/iOS-Core@v4.1.0/dist/hig-ds.css">
 <script>
   const dk = matchMedia('(prefers-color-scheme: dark)'), ic = matchMedia('(prefers-contrast: more)');
   const set = () => document.documentElement.dataset.theme = (dk.matches ? 'dark' : 'light') + (ic.matches ? '-ic' : '');

@@ -203,7 +203,7 @@
 .hig-btn--prominent{background:var(--accent-blue-fill-aa);color:var(--white)}
 .hig-btn--gray{background:var(--fill-tertiary);color:var(--label-primary)}
 .hig-btn--plain{background:transparent;color:var(--accent-blue-text-on-gray-aa);padding:0 8px}
-.hig-btn--destructive{background:var(--fill-tertiary);color:var(--accent-red-text-aa)}
+.hig-btn--destructive{background:var(--fill-tertiary);color:var(--accent-red-text-on-gray-aa)}
 .hig-btn--glass{background:var(--glass-fill-control);-webkit-backdrop-filter:blur(var(--glass-blur-control));backdrop-filter:blur(var(--glass-blur-control));box-shadow:var(--shadow-glass-control);color:var(--label-primary)}
 .hig-btn--wide{width:100%}
 .hig-btn--icon{padding:0;width:var(--h)}
@@ -216,7 +216,7 @@
 .hig-btngroup>.hig-iconbtn{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;width:40px}
 
 /* ---------- Geräterahmen und Systemleisten (Kit: iPhone 402×874, Statusleiste 62, Werkzeugleiste 54) ---------- */
-.hig-device{position:relative;width:402px;height:874px;border-radius:44px;overflow:hidden;background:var(--bg-primary);box-shadow:0 0 0 1px var(--separator-non-opaque);isolation:isolate}
+.hig-device{position:relative;width:402px;height:874px;border-radius:var(--radius-device-iphone);overflow:hidden;background:var(--bg-primary);box-shadow:0 0 0 1px var(--separator-non-opaque);isolation:isolate}
 .hig-device--grouped{background:var(--bg-grouped-primary)}
 .hig-device__scroll{position:absolute;inset:0;overflow:hidden;padding-bottom:110px}
 .hig-statusbar{position:relative;z-index:3;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 52px;font:600 17px/22px var(--font-sans);letter-spacing:-0.43px}
@@ -250,12 +250,12 @@
 .hig-section__header{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 8px;font:600 20px/25px var(--font-sans);letter-spacing:-0.45px}
 .hig-section__header a,.hig-section__header button{font:400 15px/20px var(--font-sans);letter-spacing:-0.23px;color:var(--accent-blue-text-on-gray-aa);background:none;border:0;padding:0;text-decoration:none}
 .hig-section__footer{padding:7px 16px 0;font:400 13px/18px var(--font-sans);letter-spacing:-0.08px;color:var(--text-secondary-on-gray-aa)}
-.hig-list{list-style:none;margin:0;padding:0;background:var(--bg-grouped-secondary);border-radius:26px;overflow:hidden}
+.hig-list{list-style:none;margin:0;padding:0;background:var(--bg-grouped-secondary);border-radius:var(--radius-group);overflow:hidden}
 .hig-row{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:11px 16px;color:var(--label-primary);text-decoration:none}
 .hig-row--tall{min-height:60px}
 .hig-row+.hig-row::before{content:"";position:absolute;top:0;right:0;left:var(--sep-inset,16px);border-top:0.5px solid var(--separator-non-opaque)}
 .hig-list--icons{--sep-inset:58px}
-.hig-row__icon{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:7px;color:var(--white);background:var(--accent-blue-fill-aa)}
+.hig-row__icon{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:var(--radius-icon-tile);color:var(--white);background:var(--accent-blue-fill-aa)}
 .hig-row__icon .hig-i{width:19px;height:19px}
 .hig-row__main{flex:1;min-width:0;display:flex;flex-direction:column}
 .hig-row__title{font:400 17px/22px var(--font-sans);letter-spacing:-0.43px}
@@ -269,7 +269,7 @@
 /* ---------- Steuerelemente ---------- */
 /* Schalter (Kit 64×28, Knopf 38×24) */
 .hig-toggle{position:relative;flex:none;width:64px;height:28px;border-radius:var(--radius-capsule);background:var(--fill-secondary);border:0;padding:0;cursor:pointer;transition:background-color 200ms linear}
-.hig-toggle::after{content:"";position:absolute;top:2px;left:2px;width:38px;height:24px;border-radius:var(--radius-capsule);background:var(--white);box-shadow:0 3px 8px #00000026,0 1px 1px #00000014;transition:transform var(--duration-snappy) var(--easing-snappy)}
+.hig-toggle::after{content:"";position:absolute;top:2px;left:2px;width:38px;height:24px;border-radius:var(--radius-capsule);background:var(--white);box-shadow:var(--shadow-toggle-knob);transition:transform var(--duration-snappy) var(--easing-snappy)}
 .hig-toggle[aria-checked=true]{background:var(--accent-green)}
 .hig-toggle[aria-checked=true]::after{transform:translateX(22px)}
 /* Segmentsteuerung (Kit klein 32, groß 50, Kapsel) */
@@ -277,9 +277,9 @@
 .hig-seg--lg{height:50px;padding:4px}
 .hig-seg>button{flex:1;border:0;border-radius:var(--radius-capsule);background:transparent;font:500 13px/18px var(--font-sans);letter-spacing:-0.08px;color:var(--label-primary);cursor:pointer}
 .hig-seg--lg>button{font:500 15px/20px var(--font-sans);letter-spacing:-0.23px}
-.hig-seg>button[aria-selected=true]{background:var(--bg-primary-elevated);box-shadow:0 3px 8px #0000001f,0 0 0 0.5px #0000000a;font-weight:600}
-/* Suchfeld: in Leisten 36 (Radius 10), unten als Glas-Kapsel 48 */
-.hig-search{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:10px;background:var(--fill-tertiary);color:var(--text-secondary-on-gray-aa);font:400 17px/22px var(--font-sans);letter-spacing:-0.43px}
+.hig-seg>button[aria-selected=true]{background:var(--bg-primary-elevated);box-shadow:var(--shadow-seg-selected);font-weight:600}
+/* Suchfeld: Kapsel – in Leisten 36, unten als Glas-Kapsel 48 (Kit-Stand, Regel „Suchfelder als Kapsel“) */
+.hig-search{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:var(--radius-capsule);background:var(--fill-tertiary);color:var(--text-secondary-on-gray-aa);font:400 17px/22px var(--font-sans);letter-spacing:-0.43px}
 .hig-search--glass{height:48px;padding:0 16px;border-radius:var(--radius-capsule);background:var(--glass-fill-control);-webkit-backdrop-filter:blur(var(--glass-blur-control));backdrop-filter:blur(var(--glass-blur-control));box-shadow:var(--shadow-glass-control)}
 .hig-search input{flex:1;min-width:0;border:0;background:transparent;outline:0}
 .hig-progress{height:4px;border-radius:var(--radius-capsule);background:var(--fill-secondary);overflow:hidden}
@@ -288,7 +288,7 @@
 .hig-chip{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px;border-radius:var(--radius-capsule);background:var(--fill-tertiary);font:500 13px/18px var(--font-sans);letter-spacing:-0.08px;color:var(--label-primary)}
 
 /* ---------- Inhaltsebene: Karten ---------- */
-.hig-card{background:var(--bg-grouped-secondary);border-radius:26px;overflow:hidden}
+.hig-card{background:var(--bg-grouped-secondary);border-radius:var(--radius-group);overflow:hidden}
 .hig-card__media{aspect-ratio:16/10;background:var(--fill-quaternary)}
 .hig-card__body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px}
 
@@ -301,19 +301,19 @@
 .hig-sheet__title{font:600 17px/22px var(--font-sans);letter-spacing:-0.43px}
 
 /* ---------- iPad / Mac ---------- */
-.hig-ipad{position:relative;width:1210px;height:834px;border-radius:24px;overflow:hidden;display:flex;gap:0;background:var(--bg-primary);box-shadow:0 0 0 1px var(--separator-non-opaque)}
-.hig-sidebar-float{position:absolute;z-index:3;left:8px;top:8px;bottom:8px;width:320px;border-radius:26px;padding:12px 10px;background:var(--glass-fill);-webkit-backdrop-filter:blur(var(--glass-blur-panel));backdrop-filter:blur(var(--glass-blur-panel));box-shadow:var(--shadow-glass)}
+.hig-ipad{position:relative;width:1210px;height:834px;border-radius:var(--radius-24);overflow:hidden;display:flex;gap:0;background:var(--bg-primary);box-shadow:0 0 0 1px var(--separator-non-opaque)}
+.hig-sidebar-float{position:absolute;z-index:3;left:8px;top:8px;bottom:8px;width:320px;border-radius:var(--radius-group);padding:12px 10px;background:var(--glass-fill);-webkit-backdrop-filter:blur(var(--glass-blur-panel));backdrop-filter:blur(var(--glass-blur-panel));box-shadow:var(--shadow-glass)}
 .hig-sidebar-row{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border-radius:var(--radius-capsule);font:400 17px/22px var(--font-sans);letter-spacing:-0.43px;color:var(--label-primary)}
 .hig-sidebar-row .hig-i{color:var(--accent-blue-text-on-gray-aa)}
 .hig-sidebar-row[aria-selected=true]{background:var(--fill-tertiary);font-weight:600}
 .hig-mac{font-family:var(--font-sans);font-size:13px;line-height:16px;letter-spacing:0;color:var(--mac-label-primary)}
-.hig-mac-window{position:relative;display:flex;overflow:hidden;border-radius:var(--radius-24);background:var(--mac-window-bg);box-shadow:var(--shadow-mac-primary)}
-.hig-mac-sidebar{position:relative;flex:none;width:220px;margin:8px 0 8px 8px;border-radius:18px;padding:44px 8px 8px;background:var(--glass-fill);-webkit-backdrop-filter:blur(var(--glass-blur-panel));backdrop-filter:blur(var(--glass-blur-panel));box-shadow:var(--shadow-glass)}
+.hig-mac-window{position:relative;display:flex;overflow:hidden;border-radius:var(--radius-mac-window);background:var(--mac-window-bg);box-shadow:var(--shadow-mac-primary)}
+.hig-mac-sidebar{position:relative;flex:none;width:var(--size-mac-sidebar);margin:8px 0 8px 8px;border-radius:var(--radius-mac-sidebar);padding:44px 8px 8px;background:var(--glass-fill);-webkit-backdrop-filter:blur(var(--glass-blur-panel));backdrop-filter:blur(var(--glass-blur-panel));box-shadow:var(--shadow-glass)}
 .hig-mac-lights{position:absolute;top:16px;left:16px;display:flex;gap:8px}
-.hig-mac-lights>span{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 0.5px #0000001f}
+.hig-mac-lights>span{width:12px;height:12px;border-radius:50%;box-shadow:var(--shadow-mac-lights)}
 .hig-mac-lights>span:nth-child(1){background:var(--accent-red)}.hig-mac-lights>span:nth-child(2){background:var(--accent-yellow)}.hig-mac-lights>span:nth-child(3){background:var(--accent-green)}
-.hig-mac-toolbar{display:flex;align-items:center;gap:8px;height:52px;padding:0 12px}
-.hig-mac-row{display:flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:8px;font:400 13px/16px var(--font-sans)}
+.hig-mac-toolbar{display:flex;align-items:center;gap:8px;height:var(--size-mac-toolbar);padding:0 12px}
+.hig-mac-row{display:flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:var(--radius-8);font:400 13px/16px var(--font-sans)}
 .hig-mac-row[aria-selected=true]{background:var(--fill-tertiary)}
 .hig-mac-row .hig-i{width:16px;height:16px;color:var(--accent-blue-text-on-gray-aa)}
 .hig-mac-heading{padding:10px 8px 4px;font:700 11px/14px var(--font-sans);color:var(--text-secondary-on-gray-aa)}
@@ -327,7 +327,7 @@
 .hig-display{font:700 64px/72px var(--font-sans);letter-spacing:0.004em}
 .hig-lead{font:400 24px/32px var(--font-sans);letter-spacing:0.003em;color:var(--text-secondary-on-gray-aa)}
 .hig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.hig-tile{background:var(--bg-secondary);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:6px;min-height:220px}
+.hig-tile{background:var(--bg-secondary);border-radius:var(--radius-tile-web);padding:28px;display:flex;flex-direction:column;gap:6px;min-height:220px}
 .hig-eyebrow{font:600 15px/20px var(--font-sans);letter-spacing:-0.23px;color:var(--accent-blue-text-on-gray-aa)}
 
 /* ---------- Medien: Folie 1920×1080, Seite A4 (794×1123 px bei 96 dpi) ---------- */
